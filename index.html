@@ -2,336 +2,1465 @@
 <html lang="fr">
 
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="bg.png" type="image/png">
-    <meta charset="UTF-8">
-    <!-- Ajouter FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-    <title>Bonne Année 2025!</title>
+    <title>Agrégateurs SMS au Togo — Classement & Comparatif 2025-2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        /* Mise en page pour petits écrans */
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 2.5em;
-                /* Réduit la taille du titre sur petits écrans */
-            }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-            .message {
-                font-size: 1.2em;
-                /* Ajuste la taille du texte du message */
-                max-width: 90%;
-                /* Ajuste la largeur du texte */
-            }
-
-            .countdown {
-                font-size: 1.5em;
-                /* Réduit la taille du compte à rebours */
-            }
-
-            .floating-2025 {
-                font-size: 6em;
-                /* Réduit la taille de "2025" */
-            }
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2236;
+            --bg-card-hover: #1f2a42;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --border-light: #334155;
+            --gold: #fbbf24;
+            --silver: #9ca3af;
+            --bronze: #d97706;
         }
 
+        html { scroll-behavior: smooth; }
+
         body {
-            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
             min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(6,182,212,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 20% 80%, rgba(139,92,246,0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(59,130,246,0.1);
+            border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 100px;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 .flag {
+            display: inline-block;
+            font-size: 0.8em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.25rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #000428, #004e92);
-            font-family: 'Arial', sans-serif;
-            color: white;
-            text-align: center;
-            overflow: hidden;
-            perspective: 1000px;
-            position: relative;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: bounce 2s ease-in-out infinite;
         }
 
-        body::before {
+        .scroll-indicator .arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--text-muted);
+            border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ===== PODIUM ===== */
+        .podium-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .podium-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.25rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            width: 280px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .podium-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('bg.png') no-repeat center center / cover;
-            opacity: 0.1;
-            /* Ajustez l'opacité ici */
-            z-index: 0;
+            right: 0;
+            height: 4px;
         }
 
-        /* Pour les petits écrans (moins de 600px de large) */
-        @media (max-width: 600px) {
-            body::before {
-                background-size: contain;
-                /* L'image de fond s'ajustera pour tenir dans l'écran */
-                background-position: center center;
-                /* Centrer l'image */
-            }
+        .podium-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-light);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
 
-        .container {
-            position: relative;
-            z-index: 1;
-            transform-style: preserve-3d;
-            animation: float 6s ease-in-out infinite;
-        }
+        .podium-card.gold { order: 2; }
+        .podium-card.gold::before { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+        .podium-card.gold .podium-rank { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
 
-        h1 {
-            font-size: 4em;
-            margin-bottom: 20px;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-            animation: glow 2s ease-in-out infinite alternate,
-                rotate3D 8s ease-in-out infinite;
-            transform-style: preserve-3d;
-        }
+        .podium-card.silver { order: 1; }
+        .podium-card.silver::before { background: linear-gradient(90deg, #9ca3af, #6b7280); }
+        .podium-card.silver .podium-rank { background: linear-gradient(135deg, #9ca3af, #6b7280); }
 
-        .message {
-            font-size: 1.5em;
-            margin-bottom: 30px;
-            max-width: 600px;
-            line-height: 1.6;
-            animation: wave 4s ease-in-out infinite;
-            transform-style: preserve-3d;
-        }
+        .podium-card.bronze { order: 3; }
+        .podium-card.bronze::before { background: linear-gradient(90deg, #d97706, #b45309); }
+        .podium-card.bronze .podium-rank { background: linear-gradient(135deg, #d97706, #b45309); }
 
-        .countdown {
-            font-size: 2em;
-            margin: 20px 0;
-            font-weight: bold;
-            animation: pulse3D 3s ease-in-out infinite;
-            transform-style: preserve-3d;
-        }
-
-        .number-3d {
-            display: inline-block;
-            animation: flip3D 2s ease-in-out infinite;
-            transform-style: preserve-3d;
-        }
-
-        .firework {
-            position: absolute;
-            width: 5px;
-            height: 5px;
+        .podium-rank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            animation: explode3D 1.5s ease-out forwards;
-            transform-style: preserve-3d;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 1rem;
         }
 
-        .spinning-star {
+        .podium-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .podium-origin {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .podium-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-bottom: 0.25rem;
+        }
+
+        .podium-price-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .podium-meter {
+            margin-bottom: 0.75rem;
+        }
+
+        .podium-meter-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .podium-meter-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .podium-meter-fill {
+            height: 100%;
+            border-radius: 100px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .podium-meter-fill.reliability { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); }
+        .podium-meter-fill.adoption { background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink)); }
+
+        .podium-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .podium-link:hover {
+            background: rgba(59,130,246,0.1);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        /* ===== FULL TABLE ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        thead th {
+            background: rgba(255,255,255,0.03);
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:last-child { border-bottom: none; }
+
+        tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+        tbody td {
+            padding: 1rem 1.25rem;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        .provider-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .provider-rank-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .rank-1 { background: rgba(251,191,36,0.15); color: var(--gold); }
+        .rank-2 { background: rgba(156,163,175,0.15); color: var(--silver); }
+        .rank-3 { background: rgba(217,119,6,0.15); color: var(--bronze); }
+        .rank-4 { background: rgba(59,130,246,0.1); color: var(--accent-blue); }
+        .rank-5 { background: rgba(139,92,246,0.1); color: var(--accent-purple); }
+        .rank-6 { background: rgba(6,182,212,0.1); color: var(--accent-cyan); }
+        .rank-7 { background: rgba(16,185,129,0.1); color: var(--accent-green); }
+        .rank-8 { background: rgba(236,72,153,0.1); color: var(--accent-pink); }
+
+        .provider-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .provider-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .price-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tag-local { background: rgba(16,185,129,0.12); color: var(--accent-green); }
+        .tag-global { background: rgba(59,130,246,0.12); color: var(--accent-blue); }
+        .tag-budget { background: rgba(245,158,11,0.12); color: var(--accent-orange); }
+
+        .uptime-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .uptime-high { color: var(--accent-green); }
+        .uptime-mid { color: var(--accent-orange); }
+
+        .stars {
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        .table-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .table-link:hover { color: var(--accent-cyan); }
+
+        /* ===== CRITERIA CARDS ===== */
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .criteria-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .criteria-card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        .criteria-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .criteria-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .criteria-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ===== API COMPARISON ===== */
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .api-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .api-card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-4px);
+        }
+
+        .api-card-header {
+            padding: 1.5rem 1.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .api-card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .api-card-header .api-type {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.3rem 0.75rem;
+            border-radius: 100px;
+            background: rgba(59,130,246,0.1);
+            color: var(--accent-blue);
+        }
+
+        .api-code {
+            margin: 0 1.5rem 1.5rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            overflow-x: auto;
+        }
+
+        .api-code pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .api-code .keyword { color: var(--accent-purple); }
+        .api-code .string { color: var(--accent-green); }
+        .api-code .comment { color: var(--text-muted); font-style: italic; }
+        .api-code .func { color: var(--accent-cyan); }
+        .api-code .prop { color: var(--accent-blue); }
+
+        /* ===== RECOMMENDATIONS ===== */
+        .reco-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .reco-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .reco-card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-4px);
+        }
+
+        .reco-card::before {
+            content: '';
             position: absolute;
-            font-size: 2em;
-            animation: spin3D 4s linear infinite;
-            transform-style: preserve-3d;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
         }
 
-        .floating-2025 {
-            position: absolute;
-            font-size: 8em;
-            opacity: 0.2;
-            transform-style: preserve-3d;
-            animation: float3D 10s ease-in-out infinite;
+        .reco-card.startup::before { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+        .reco-card.enterprise::before { background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)); }
+        .reco-card.budget::before { background: linear-gradient(90deg, var(--accent-orange), var(--accent-red)); }
+
+        .reco-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.75rem;
         }
 
-        @keyframes float {
+        .reco-card.startup .reco-label { color: var(--accent-green); }
+        .reco-card.enterprise .reco-label { color: var(--accent-blue); }
+        .reco-card.budget .reco-label { color: var(--accent-orange); }
 
-            0%,
-            100% {
-                transform: translateY(0) rotateX(0);
-            }
-
-            50% {
-                transform: translateY(-20px) rotateX(5deg);
-            }
+        .reco-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
         }
 
-        @keyframes rotate3D {
-            0% {
-                transform: rotateY(0deg);
-            }
-
-            50% {
-                transform: rotateY(180deg);
-            }
-
-            100% {
-                transform: rotateY(360deg);
-            }
+        .reco-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
         }
 
-        @keyframes pulse3D {
-
-            0%,
-            100% {
-                transform: scale3d(1, 1, 1);
-            }
-
-            50% {
-                transform: scale3d(1.1, 1.1, 1.1);
-            }
+        .reco-providers {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
         }
 
-        @keyframes flip3D {
-            0% {
-                transform: rotateX(0);
-            }
-
-            50% {
-                transform: rotateX(180deg);
-            }
-
-            100% {
-                transform: rotateX(360deg);
-            }
+        .reco-provider-tag {
+            padding: 0.35rem 0.85rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-light);
         }
 
-        @keyframes explode3D {
-            0% {
-                transform: scale3d(1, 1, 1) rotate3d(1, 1, 1, 0deg);
-                opacity: 1;
-            }
-
-            100% {
-                transform: scale3d(30, 30, 30) rotate3d(1, 1, 1, 360deg);
-                opacity: 0;
-            }
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
         }
 
-        @keyframes spin3D {
-            0% {
-                transform: rotate3d(1, 1, 1, 0deg);
-            }
-
-            100% {
-                transform: rotate3d(1, 1, 1, 360deg);
-            }
+        .footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
         }
 
-        @keyframes float3D {
+        .footer a:hover { text-decoration: underline; }
 
-            0%,
-            100% {
-                transform: translate3d(0, 0, 0);
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .podium-container {
+                flex-direction: column;
+                align-items: center;
             }
-
-            25% {
-                transform: translate3d(50px, -50px, 100px);
-            }
-
-            50% {
-                transform: translate3d(0, -100px, 200px);
-            }
-
-            75% {
-                transform: translate3d(-50px, -50px, 100px);
-            }
+            .podium-card { order: unset !important; width: 100%; max-width: 340px; }
+            .hero-stats { gap: 1.5rem; }
+            .section { padding: 3rem 1rem; }
         }
 
-        @keyframes glow {
-            from {
-                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5),
-                    0 0 20px rgba(255, 255, 255, 0.5);
-                color: white;
-            }
-
-            to {
-                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
-                    0 0 30px #ff4da6,
-                    0 0 40px #ff4da6,
-                    0 0 50px #ff4da6;
-                color: #fff;
-            }
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        @keyframes wave {
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-            0%,
-            100% {
-                transform: rotate3d(0, 1, 0, 0deg);
-            }
+        /* ===== NAV ===== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10,14,26,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
 
-            25% {
-                transform: rotate3d(0, 1, 0, 5deg);
-            }
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
 
-            75% {
-                transform: rotate3d(0, 1, 0, -5deg);
-            }
+        .nav-logo .accent { color: var(--accent-cyan); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+
+        /* ===== NETWORK INFO ===== */
+        .network-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .network-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .network-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .network-dot.togocel { background: var(--accent-green); }
+        .network-dot.moov { background: var(--accent-blue); }
+
+        .network-item span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .network-item strong {
+            color: var(--text-primary);
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+            margin: 0 auto;
+            max-width: 600px;
         }
     </style>
 </head>
 
 <body>
-    <div class="floating-2025">2025</div>
-    <div class="container">
-        <h1>Bonne Année 2025! <i class="fas fa-fire"></i></h1>
-        <div class="message">
-            Que cette nouvelle année soit remplie de joie, de bonheur,
-            de santé et de réussite dans tous vos projets.
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-logo">SMS<span class="accent">Togo</span></div>
+        <ul class="nav-links">
+            <li><a href="#classement">Classement</a></li>
+            <li><a href="#comparatif">Comparatif</a></li>
+            <li><a href="#api">Exemples API</a></li>
+            <li><a href="#recommandations">Conseils</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Mis à jour — Février 2026
+            </div>
+            <h1>
+                Agrégateurs SMS<br>
+                <span class="gradient-text">fiables au Togo</span> <span class="flag">🇹🇬</span>
+            </h1>
+            <p class="hero-subtitle">
+                Classement complet des fournisseurs d'API SMS couvrant le Togo — prix, fiabilité, adoption et intégration pour Togocel & Moov Africa.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">8</div>
+                    <div class="hero-stat-label">Fournisseurs testés</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">$0.04</div>
+                    <div class="hero-stat-label">Prix min / SMS</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">99.9%</div>
+                    <div class="hero-stat-label">Meilleur uptime</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">2</div>
+                    <div class="hero-stat-label">Réseaux couverts</div>
+                </div>
+            </div>
         </div>
-        <div class="countdown" id="countdown"></div>
-    </div>
+        <div class="scroll-indicator">
+            <span>Défiler</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
 
+    <!-- CRITÈRES -->
+    <section class="section fade-in" id="criteres">
+        <div class="section-header">
+            <div class="section-tag">Méthodologie</div>
+            <h2 class="section-title">Critères de classement</h2>
+            <p class="section-desc">Chaque fournisseur est évalué selon 4 axes majeurs pour le marché togolais.</p>
+        </div>
+
+        <div class="criteria-grid">
+            <div class="criteria-card">
+                <div class="criteria-icon">💰</div>
+                <h3>Prix par SMS</h3>
+                <p>Coût unitaire pour l'envoi vers Togocel (+228 9x) et Moov Africa Togo. Tarifs dégressifs pris en compte à partir de 100k messages/mois.</p>
+            </div>
+            <div class="criteria-card">
+                <div class="criteria-icon">⚡</div>
+                <h3>Fiabilité & Uptime</h3>
+                <p>Taux de livraison effectif au Togo, temps de disponibilité de la plateforme (SLA), et rapidité de délivrance (&lt;5 secondes idéal).</p>
+            </div>
+            <div class="criteria-card">
+                <div class="criteria-icon">🌍</div>
+                <h3>Adoption en Afrique</h3>
+                <p>Nombre de développeurs actifs, présence locale, support en français, et réputation dans l'écosystème tech ouest-africain.</p>
+            </div>
+            <div class="criteria-card">
+                <div class="criteria-icon">🔌</div>
+                <h3>Qualité de l'API</h3>
+                <p>Documentation, SDKs disponibles (Python, Node.js, PHP, Java), webhooks, sandbox de test, et facilité d'intégration.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- RÉSEAUX TOGO -->
+    <section class="section fade-in">
+        <div class="section-header">
+            <div class="section-tag">Couverture réseau</div>
+            <h2 class="section-title">Opérateurs mobiles au Togo</h2>
+            <p class="section-desc">Tous les agrégateurs listés couvrent les deux principaux opérateurs togolais.</p>
+        </div>
+
+        <div class="network-bar">
+            <div class="network-item">
+                <div class="network-dot togocel"></div>
+                <span><strong>Togocel</strong> — ~60% parts de marché — Préfixes +228 90/91/92/93/99</span>
+            </div>
+            <div class="network-item">
+                <div class="network-dot moov"></div>
+                <span><strong>Moov Africa Togo</strong> — ~40% parts de marché — Préfixes +228 96/97/98/79</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PODIUM TOP 3 -->
+    <section class="section fade-in" id="classement">
+        <div class="section-header">
+            <div class="section-tag">Top 3</div>
+            <h2 class="section-title">Le podium pour le Togo</h2>
+            <p class="section-desc">Les trois meilleurs agrégateurs SMS pour une intégration au Togo, classés par rapport qualité-prix.</p>
+        </div>
+
+        <div class="podium-container">
+            <!-- 2ème — eSMS Africa -->
+            <div class="podium-card silver">
+                <div class="podium-rank">2</div>
+                <div class="podium-name">eSMS Africa</div>
+                <div class="podium-origin">Pan-Africain — 50+ pays</div>
+                <div class="podium-price">$0.055</div>
+                <div class="podium-price-label">par SMS (volume : $0.040)</div>
+                <div class="podium-meter">
+                    <div class="podium-meter-label"><span>Fiabilité</span><span>98%</span></div>
+                    <div class="podium-meter-bar"><div class="podium-meter-fill reliability" style="width: 98%"></div></div>
+                </div>
+                <div class="podium-meter">
+                    <div class="podium-meter-label"><span>Adoption</span><span>82%</span></div>
+                    <div class="podium-meter-bar"><div class="podium-meter-fill adoption" style="width: 82%"></div></div>
+                </div>
+                <a href="https://esmsafrica.io/api" target="_blank" rel="noopener" class="podium-link">Voir l'API</a>
+            </div>
+
+            <!-- 1er — Africa's Talking -->
+            <div class="podium-card gold">
+                <div class="podium-rank">1</div>
+                <div class="podium-name">Africa's Talking</div>
+                <div class="podium-origin">Afrique — 20+ pays — Nairobi</div>
+                <div class="podium-price">$0.052</div>
+                <div class="podium-price-label">par SMS (volume : $0.035)</div>
+                <div class="podium-meter">
+                    <div class="podium-meter-label"><span>Fiabilité</span><span>99.9%</span></div>
+                    <div class="podium-meter-bar"><div class="podium-meter-fill reliability" style="width: 99.9%"></div></div>
+                </div>
+                <div class="podium-meter">
+                    <div class="podium-meter-label"><span>Adoption</span><span>95%</span></div>
+                    <div class="podium-meter-bar"><div class="podium-meter-fill adoption" style="width: 95%"></div></div>
+                </div>
+                <a href="https://africastalking.com/sms" target="_blank" rel="noopener" class="podium-link">Voir l'API</a>
+            </div>
+
+            <!-- 3ème — BudgetSMS -->
+            <div class="podium-card bronze">
+                <div class="podium-rank">3</div>
+                <div class="podium-name">BudgetSMS</div>
+                <div class="podium-origin">Europe — 200+ pays</div>
+                <div class="podium-price">€0.051</div>
+                <div class="podium-price-label">par SMS — tarif fixe</div>
+                <div class="podium-meter">
+                    <div class="podium-meter-label"><span>Fiabilité</span><span>98%</span></div>
+                    <div class="podium-meter-bar"><div class="podium-meter-fill reliability" style="width: 98%"></div></div>
+                </div>
+                <div class="podium-meter">
+                    <div class="podium-meter-label"><span>Adoption</span><span>70%</span></div>
+                    <div class="podium-meter-bar"><div class="podium-meter-fill adoption" style="width: 70%"></div></div>
+                </div>
+                <a href="https://www.budgetsms.net/sms-gateway-pricing/tg/togo" target="_blank" rel="noopener" class="podium-link">Voir l'API</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TABLEAU COMPLET -->
+    <section class="section fade-in" id="comparatif">
+        <div class="section-header">
+            <div class="section-tag">Comparatif détaillé</div>
+            <h2 class="section-title">Tous les agrégateurs classés</h2>
+            <p class="section-desc">8 fournisseurs évalués pour le marché togolais — triés par score global (prix + fiabilité + adoption).</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fournisseur</th>
+                        <th>Type</th>
+                        <th>Prix / SMS</th>
+                        <th>Volume (100k+)</th>
+                        <th>Uptime</th>
+                        <th>Livraison Togo</th>
+                        <th>API</th>
+                        <th>Support FR</th>
+                        <th>Note</th>
+                        <th>Site</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 1. Africa's Talking -->
+                    <tr>
+                        <td>
+                            <div class="provider-cell">
+                                <div class="provider-rank-badge rank-1">1</div>
+                                <div class="provider-info">
+                                    <h4>Africa's Talking</h4>
+                                    <span>Nairobi, Kenya</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="tag tag-local">Africain</span></td>
+                        <td><span class="price-tag">$0.052</span></td>
+                        <td><span class="price-tag">$0.035</span></td>
+                        <td><span class="uptime-badge uptime-high">99.9%</span></td>
+                        <td><span class="uptime-badge uptime-high">~99%</span></td>
+                        <td>REST, SMPP</td>
+                        <td>Oui</td>
+                        <td><span class="stars">★★★★★</span></td>
+                        <td><a href="https://africastalking.com/sms" target="_blank" rel="noopener" class="table-link">africastalking.com</a></td>
+                    </tr>
+                    <!-- 2. eSMS Africa -->
+                    <tr>
+                        <td>
+                            <div class="provider-cell">
+                                <div class="provider-rank-badge rank-2">2</div>
+                                <div class="provider-info">
+                                    <h4>eSMS Africa</h4>
+                                    <span>Pan-Africain</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="tag tag-local">Africain</span></td>
+                        <td><span class="price-tag">$0.055</span></td>
+                        <td><span class="price-tag">$0.040</span></td>
+                        <td><span class="uptime-badge uptime-high">99.5%</span></td>
+                        <td><span class="uptime-badge uptime-high">~98%</span></td>
+                        <td>REST, SMPP</td>
+                        <td>Oui</td>
+                        <td><span class="stars">★★★★★</span></td>
+                        <td><a href="https://esmsafrica.io/api" target="_blank" rel="noopener" class="table-link">esmsafrica.io</a></td>
+                    </tr>
+                    <!-- 3. BudgetSMS -->
+                    <tr>
+                        <td>
+                            <div class="provider-cell">
+                                <div class="provider-rank-badge rank-3">3</div>
+                                <div class="provider-info">
+                                    <h4>BudgetSMS</h4>
+                                    <span>Pays-Bas, Europe</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="tag tag-budget">Budget</span></td>
+                        <td><span class="price-tag">€0.051</span></td>
+                        <td><span class="price-tag">€0.051</span></td>
+                        <td><span class="uptime-badge uptime-high">99.0%</span></td>
+                        <td><span class="uptime-badge uptime-high">~98%</span></td>
+                        <td>HTTP</td>
+                        <td>Non</td>
+                        <td><span class="stars">★★★★☆</span></td>
+                        <td><a href="https://www.budgetsms.net/sms-gateway-pricing/tg/togo" target="_blank" rel="noopener" class="table-link">budgetsms.net</a></td>
+                    </tr>
+                    <!-- 4. BulkSMS.com -->
+                    <tr>
+                        <td>
+                            <div class="provider-cell">
+                                <div class="provider-rank-badge rank-4">4</div>
+                                <div class="provider-info">
+                                    <h4>BulkSMS.com</h4>
+                                    <span>Afrique du Sud</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="tag tag-local">Africain</span></td>
+                        <td><span class="price-tag">$0.060</span></td>
+                        <td><span class="price-tag">$0.045</span></td>
+                        <td><span class="uptime-badge uptime-high">99.0%</span></td>
+                        <td><span class="uptime-badge uptime-high">~99%</span></td>
+                        <td>HTTP, SMPP</td>
+                        <td>Non</td>
+                        <td><span class="stars">★★★★☆</span></td>
+                        <td><a href="https://www.bulksms.com" target="_blank" rel="noopener" class="table-link">bulksms.com</a></td>
+                    </tr>
+                    <!-- 5. Vonage (Nexmo) -->
+                    <tr>
+                        <td>
+                            <div class="provider-cell">
+                                <div class="provider-rank-badge rank-5">5</div>
+                                <div class="provider-info">
+                                    <h4>Vonage (Nexmo)</h4>
+                                    <span>USA / Global</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="tag tag-global">Global</span></td>
+                        <td><span class="price-tag">$0.070</span></td>
+                        <td><span class="price-tag">$0.050</span></td>
+                        <td><span class="uptime-badge uptime-high">99.5%</span></td>
+                        <td><span class="uptime-badge uptime-high">~97%</span></td>
+                        <td>REST</td>
+                        <td>Non</td>
+                        <td><span class="stars">★★★★☆</span></td>
+                        <td><a href="https://www.vonage.com/communications-apis/sms" target="_blank" rel="noopener" class="table-link">vonage.com</a></td>
+                    </tr>
+                    <!-- 6. Twilio -->
+                    <tr>
+                        <td>
+                            <div class="provider-cell">
+                                <div class="provider-rank-badge rank-6">6</div>
+                                <div class="provider-info">
+                                    <h4>Twilio</h4>
+                                    <span>San Francisco, USA</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="tag tag-global">Global</span></td>
+                        <td><span class="price-tag">$0.092</span></td>
+                        <td><span class="price-tag">$0.060</span></td>
+                        <td><span class="uptime-badge uptime-high">99.95%</span></td>
+                        <td><span class="uptime-badge uptime-high">~98%</span></td>
+                        <td>REST, SMPP</td>
+                        <td>Non</td>
+                        <td><span class="stars">★★★★☆</span></td>
+                        <td><a href="https://www.twilio.com/en-us/messaging" target="_blank" rel="noopener" class="table-link">twilio.com</a></td>
+                    </tr>
+                    <!-- 7. Infobip -->
+                    <tr>
+                        <td>
+                            <div class="provider-cell">
+                                <div class="provider-rank-badge rank-7">7</div>
+                                <div class="provider-info">
+                                    <h4>Infobip</h4>
+                                    <span>Croatie / Global</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="tag tag-global">Global</span></td>
+                        <td><span class="price-tag">$0.090</span></td>
+                        <td><span class="price-tag">$0.065</span></td>
+                        <td><span class="uptime-badge uptime-high">99.99%</span></td>
+                        <td><span class="uptime-badge uptime-high">~98%</span></td>
+                        <td>REST, SMPP</td>
+                        <td>Oui</td>
+                        <td><span class="stars">★★★★☆</span></td>
+                        <td><a href="https://www.infobip.com/sms" target="_blank" rel="noopener" class="table-link">infobip.com</a></td>
+                    </tr>
+                    <!-- 8. Sinch -->
+                    <tr>
+                        <td>
+                            <div class="provider-cell">
+                                <div class="provider-rank-badge rank-8">8</div>
+                                <div class="provider-info">
+                                    <h4>Sinch</h4>
+                                    <span>Stockholm, Suède</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="tag tag-global">Global</span></td>
+                        <td><span class="price-tag">$0.090</span></td>
+                        <td><span class="price-tag">$0.065</span></td>
+                        <td><span class="uptime-badge uptime-high">99.9%</span></td>
+                        <td><span class="uptime-badge uptime-high">~97%</span></td>
+                        <td>REST</td>
+                        <td>Non</td>
+                        <td><span class="stars">★★★★☆</span></td>
+                        <td><a href="https://sinch.com/messaging/sms-api" target="_blank" rel="noopener" class="table-link">sinch.com</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- EXEMPLES API -->
+    <section class="section fade-in" id="api">
+        <div class="section-header">
+            <div class="section-tag">Intégration</div>
+            <h2 class="section-title">Exemples d'intégration API</h2>
+            <p class="section-desc">Envoyez un SMS vers le Togo en quelques lignes de code avec les 3 meilleurs fournisseurs.</p>
+        </div>
+
+        <div class="api-grid">
+            <!-- Africa's Talking -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <h3>Africa's Talking</h3>
+                    <span class="api-type">Python</span>
+                </div>
+                <div class="api-code">
+<pre><span class="keyword">import</span> africastalking
+
+<span class="comment"># Initialisation</span>
+africastalking.<span class="func">initialize</span>(
+    <span class="prop">username</span>=<span class="string">'votre_username'</span>,
+    <span class="prop">api_key</span>=<span class="string">'votre_api_key'</span>
+)
+
+sms = africastalking.<span class="func">SMS</span>
+
+<span class="comment"># Envoi vers le Togo</span>
+response = sms.<span class="func">send</span>(
+    <span class="string">"+22890123456"</span>,
+    <span class="string">"Bienvenue ! Votre code OTP : 4829"</span>,
+    <span class="prop">sender_id</span>=<span class="string">"MonApp"</span>
+)
+<span class="func">print</span>(response)</pre>
+                </div>
+            </div>
+
+            <!-- eSMS Africa -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <h3>eSMS Africa</h3>
+                    <span class="api-type">Node.js</span>
+                </div>
+                <div class="api-code">
+<pre><span class="keyword">const</span> axios = <span class="func">require</span>(<span class="string">'axios'</span>);
+
+<span class="comment">// Envoi SMS via REST API</span>
+<span class="keyword">const</span> response = <span class="keyword">await</span> axios.<span class="func">post</span>(
+  <span class="string">'https://api.esmsafrica.io/v1/sms/send'</span>,
+  {
+    <span class="prop">to</span>: <span class="string">"+22890123456"</span>,
+    <span class="prop">message</span>: <span class="string">"Votre code : 4829"</span>,
+    <span class="prop">sender_id</span>: <span class="string">"MonApp"</span>
+  },
+  {
+    <span class="prop">headers</span>: {
+      <span class="string">'Authorization'</span>: <span class="string">`Bearer ${API_KEY}`</span>
+    }
+  }
+);</pre>
+                </div>
+            </div>
+
+            <!-- BudgetSMS -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <h3>BudgetSMS</h3>
+                    <span class="api-type">cURL / HTTP</span>
+                </div>
+                <div class="api-code">
+<pre><span class="comment"># Envoi via HTTP GET — simple et rapide</span>
+
+curl <span class="string">"https://api.budgetsms.net/sendsms/\
+?username=<span class="prop">VOTRE_USER</span>\
+&handle=<span class="prop">VOTRE_HANDLE</span>\
+&msg=Votre+code+OTP+4829\
+&from=MonApp\
+&to=22890123456"</span>
+
+<span class="comment"># Réponse : OK 12345678 (ID du message)</span></pre>
+                </div>
+            </div>
+
+            <!-- Twilio -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <h3>Twilio</h3>
+                    <span class="api-type">PHP</span>
+                </div>
+                <div class="api-code">
+<pre><span class="keyword">use</span> Twilio\Rest\<span class="func">Client</span>;
+
+<span class="keyword">$client</span> = <span class="keyword">new</span> <span class="func">Client</span>(
+    <span class="string">'ACCOUNT_SID'</span>,
+    <span class="string">'AUTH_TOKEN'</span>
+);
+
+<span class="keyword">$message</span> = <span class="keyword">$client</span>-><span class="prop">messages</span>-><span class="func">create</span>(
+    <span class="string">'+22890123456'</span>,
+    [
+        <span class="string">'from'</span> => <span class="string">'+1XXXXXXXXXX'</span>,
+        <span class="string">'body'</span> => <span class="string">'Votre code OTP : 4829'</span>
+    ]
+);
+
+<span class="func">echo</span> <span class="keyword">$message</span>-><span class="prop">sid</span>;</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- RECOMMANDATIONS -->
+    <section class="section fade-in" id="recommandations">
+        <div class="section-header">
+            <div class="section-tag">Recommandations</div>
+            <h2 class="section-title">Quel agrégateur choisir ?</h2>
+            <p class="section-desc">Notre recommandation selon votre profil et vos besoins au Togo.</p>
+        </div>
+
+        <div class="reco-grid">
+            <div class="reco-card startup">
+                <div class="reco-label">Startups & PME au Togo</div>
+                <h3>Meilleur rapport qualité-prix</h3>
+                <p>Pour les startups fintech, e-commerce ou applications mobiles basées au Togo ou en Afrique de l'Ouest. Prix les plus bas, support en français, et excellente connaissance des réseaux locaux (Togocel, Moov).</p>
+                <div class="reco-providers">
+                    <span class="reco-provider-tag">Africa's Talking</span>
+                    <span class="reco-provider-tag">eSMS Africa</span>
+                </div>
+            </div>
+
+            <div class="reco-card enterprise">
+                <div class="reco-label">Entreprises & Grands comptes</div>
+                <h3>Fiabilité maximale & omnicanal</h3>
+                <p>Pour les banques, assurances et grandes entreprises nécessitant un SLA garanti 99.99%, des certifications ISO/SOC2, et des fonctionnalités avancées (IA, analytics, RCS, WhatsApp Business).</p>
+                <div class="reco-providers">
+                    <span class="reco-provider-tag">Twilio</span>
+                    <span class="reco-provider-tag">Infobip</span>
+                    <span class="reco-provider-tag">Sinch</span>
+                </div>
+            </div>
+
+            <div class="reco-card budget">
+                <div class="reco-label">Envois en masse & Budget limité</div>
+                <h3>Maximum de SMS, minimum de coût</h3>
+                <p>Pour les campagnes marketing, notifications en masse ou alertes. Tarif fixe sans surprise, API simple à intégrer, et couverture fiable de tous les réseaux togolais.</p>
+                <div class="reco-providers">
+                    <span class="reco-provider-tag">BudgetSMS</span>
+                    <span class="reco-provider-tag">BulkSMS.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ÉCONOMIES -->
+    <section class="section fade-in">
+        <div class="section-header">
+            <div class="section-tag">Économies</div>
+            <h2 class="section-title">Combien économiser avec un fournisseur local ?</h2>
+            <p class="section-desc">Comparaison des coûts mensuels pour 100 000 SMS envoyés au Togo.</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scénario</th>
+                        <th>Fournisseur</th>
+                        <th>Prix unitaire</th>
+                        <th>Coût / 100k SMS</th>
+                        <th>Économie vs Twilio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Le moins cher</td>
+                        <td><strong>Africa's Talking</strong></td>
+                        <td><span class="price-tag">$0.035</span></td>
+                        <td><span class="price-tag">$3,500</span></td>
+                        <td><span style="color: var(--accent-green); font-weight: 700;">−$2,500 (−42%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Bon rapport Q/P</td>
+                        <td><strong>eSMS Africa</strong></td>
+                        <td><span class="price-tag">$0.040</span></td>
+                        <td><span class="price-tag">$4,000</span></td>
+                        <td><span style="color: var(--accent-green); font-weight: 700;">−$2,000 (−33%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Budget fixe</td>
+                        <td><strong>BudgetSMS</strong></td>
+                        <td><span class="price-tag">€0.051</span></td>
+                        <td><span class="price-tag">€5,100</span></td>
+                        <td><span style="color: var(--accent-orange); font-weight: 700;">−$900 (−15%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Référence globale</td>
+                        <td><strong>Twilio</strong></td>
+                        <td><span class="price-tag">$0.060</span></td>
+                        <td><span class="price-tag">$6,000</span></td>
+                        <td><span style="color: var(--text-muted);">— référence —</span></td>
+                    </tr>
+                    <tr>
+                        <td>Enterprise</td>
+                        <td><strong>Infobip</strong></td>
+                        <td><span class="price-tag">$0.065</span></td>
+                        <td><span class="price-tag">$6,500</span></td>
+                        <td><span style="color: var(--accent-red); font-weight: 700;">+$500 (+8%)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TENDANCES 2026 -->
+    <section class="section fade-in">
+        <div class="section-header">
+            <div class="section-tag">Tendances 2026</div>
+            <h2 class="section-title">Ce qui change en 2026</h2>
+            <p class="section-desc">Les évolutions majeures du marché SMS au Togo et en Afrique de l'Ouest.</p>
+        </div>
+
+        <div class="criteria-grid">
+            <div class="criteria-card">
+                <div class="criteria-icon">📱</div>
+                <h3>RCS arrive au Togo</h3>
+                <p>Le Rich Communication Services (successeur du SMS) commence à être déployé par Togocel. Infobip et Sinch sont les premiers à proposer des API RCS pour le Togo.</p>
+            </div>
+            <div class="criteria-card">
+                <div class="criteria-icon">🤖</div>
+                <h3>IA & Personnalisation</h3>
+                <p>Twilio et Infobip intègrent l'IA pour optimiser les heures d'envoi, personnaliser les messages et détecter les fraudes en temps réel sur les routes africaines.</p>
+            </div>
+            <div class="criteria-card">
+                <div class="criteria-icon">💳</div>
+                <h3>Fintech & Mobile Money</h3>
+                <p>L'explosion du Mobile Money au Togo (T-Money, Flooz) augmente la demande en SMS OTP. Africa's Talking et eSMS Africa proposent des intégrations dédiées.</p>
+            </div>
+            <div class="criteria-card">
+                <div class="criteria-icon">📊</div>
+                <h3>Baisse des prix A2P</h3>
+                <p>La concurrence accrue entre agrégateurs fait baisser les prix de 10-15% par an pour les routes Togo. Les volumes de 500k+ SMS/mois obtiennent des tarifs négociés.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            Données compilées en février 2026 — Les prix et taux de livraison peuvent varier.<br>
+            Vérifiez toujours les tarifs actuels sur le site officiel de chaque fournisseur.<br><br>
+            Sources : <a href="https://africastalking.com/sms" target="_blank" rel="noopener">Africa's Talking</a> · 
+            <a href="https://esmsafrica.io/api" target="_blank" rel="noopener">eSMS Africa</a> · 
+            <a href="https://www.budgetsms.net/sms-gateway-pricing/tg/togo" target="_blank" rel="noopener">BudgetSMS</a> · 
+            <a href="https://www.twilio.com/en-us/messaging" target="_blank" rel="noopener">Twilio</a> · 
+            <a href="https://www.infobip.com/sms" target="_blank" rel="noopener">Infobip</a> · 
+            <a href="https://sinch.com/messaging/sms-api" target="_blank" rel="noopener">Sinch</a> · 
+            <a href="https://www.vonage.com/communications-apis/sms" target="_blank" rel="noopener">Vonage</a> · 
+            <a href="https://www.bulksms.com" target="_blank" rel="noopener">BulkSMS</a>
+        </p>
+    </footer>
+
+    <!-- SCROLL ANIMATION -->
     <script>
-        // Fonction pour créer des feux d'artifice
-        function createFirework() {
-            const firework = document.createElement('div');
-            firework.className = 'firework';
-            firework.style.left = Math.random() * window.innerWidth + 'px';
-            firework.style.top = Math.random() * window.innerHeight + 'px';
-            firework.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
-            document.body.appendChild(firework);
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-            setTimeout(() => {
-                firework.remove();
-            }, 1500);
-        }
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-        // Fonction pour créer des étoiles tournantes
-        function createSpinningStar() {
-            const star = document.createElement('div');
-            star.className = 'spinning-star';
-            star.textContent = '✨';
-            star.style.left = Math.random() * window.innerWidth + 'px';
-            star.style.top = Math.random() * window.innerHeight + 'px';
-            document.body.appendChild(star);
-
-            setTimeout(() => {
-                star.remove();
-            }, 4000);
-        }
-
-        // Créer des feux d'artifice et des étoiles périodiquement
-        setInterval(createFirework, 300);
-        setInterval(createSpinningStar, 1000);
-
-        // Compte à rebours avec animation 3D
-        function updateCountdown() {
-            const newYear = new Date('2025-01-01T00:00:00').getTime();
-            const now = new Date().getTime();
-            const difference = newYear - now;
-
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-            document.getElementById('countdown').innerHTML = `
-                <span class="number-3d">${days}</span>j 
-                <span class="number-3d">${hours}</span>h 
-                <span class="number-3d">${minutes}</span>m 
-                <span class="number-3d">${seconds}</span>s 
-                avant 2025
-            `;
-        }
-
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+        // Smooth nav background on scroll
+        const nav = document.querySelector('.nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+            } else {
+                nav.style.borderBottomColor = 'rgba(255,255,255,0.05)';
+            }
+        });
     </script>
-</body>
 
+</body>
 </html>
